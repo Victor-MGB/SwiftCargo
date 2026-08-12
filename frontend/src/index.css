@@ -1,0 +1,141 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    font-feature-settings: "ss01";
+  }
+
+  ::selection {
+    background: theme("colors.ember.DEFAULT");
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid theme("colors.ember.DEFAULT");
+    outline-offset: 2px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: theme("colors.paper");
+  }
+  ::-webkit-scrollbar-thumb {
+    background: theme("colors.lineDark");
+    border-radius: 8px;
+    border: 2px solid theme("colors.paper");
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: theme("colors.pine.soft");
+  }
+}
+
+@layer components {
+  /* ---- Buttons ---- */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-btn px-5 py-2.5 text-sm font-semibold tracking-tight transition-all duration-150;
+  }
+  .btn:active {
+    transform: translateY(1px);
+  }
+  .btn-primary {
+    @apply btn bg-ember text-white shadow-soft hover:bg-ember-deep;
+  }
+  .btn-dark {
+    @apply btn bg-pine text-cream shadow-soft hover:bg-pine-mid;
+  }
+  .btn-outline {
+    @apply btn border border-lineDark bg-transparent text-ink hover:border-pine hover:text-pine;
+  }
+  .btn-ghost {
+    @apply btn text-ink hover:bg-pine/5;
+  }
+
+  /* ---- Cards ---- */
+  .card {
+    @apply rounded-card border border-line bg-cream shadow-soft;
+  }
+
+  /* ---- Forms ---- */
+  .field-label {
+    @apply mb-1.5 block text-[13px] font-semibold tracking-tight text-ink;
+  }
+  .input,
+  .select,
+  .textarea {
+    @apply w-full rounded-input border border-lineDark bg-cream px-3.5 py-2.5 text-sm text-ink placeholder:text-inkSoft/60 transition-colors focus:border-pine focus:outline-none focus:ring-2 focus:ring-pine/10;
+  }
+  .textarea {
+    @apply resize-none;
+  }
+
+  /* ---- Typographic helpers ---- */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-ember;
+  }
+  .eyebrow::before {
+    content: "";
+    @apply block h-px w-6 bg-ember;
+  }
+  .display {
+    @apply font-display font-semibold tracking-tight;
+  }
+
+  /* ---- Pills / chips ---- */
+  .pill {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1 text-xs font-semibold tracking-tight;
+  }
+
+  /* ---- Cartographic dot grid backdrop ---- */
+  .dot-grid {
+    background-image: radial-gradient(rgba(32, 55, 45, 0.14) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+  .dot-grid-light {
+    background-image: radial-gradient(rgba(251, 249, 243, 0.16) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  /* ---- Route line (hero visual) ---- */
+  .route-dash {
+    stroke-dasharray: 2 10;
+    animation: routeMove 1.4s linear infinite;
+  }
+  @keyframes routeMove {
+    to {
+      stroke-dashoffset: -12;
+    }
+  }
+
+  /* ---- Entry animation ---- */
+  .rise {
+    animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* ---- Tables ---- */
+  .tbl th {
+    @apply px-4 py-3 text-left text-[11px] font-bold uppercase tracking-[0.12em] text-inkSoft;
+  }
+  .tbl td {
+    @apply px-4 py-3.5 align-middle;
+  }
+}

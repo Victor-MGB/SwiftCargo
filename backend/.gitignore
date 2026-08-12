@@ -1,0 +1,7 @@
+node_modules/
+.env
+uploads/payment-proofs/*
+uploads/products/*
+!uploads/payment-proofs/.gitkeep
+!uploads/products/.gitkeep
+*.log

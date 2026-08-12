@@ -1,0 +1,9 @@
+node_modules/
+.env
+.DS_Store
+dist/
+*.log
+backend/uploads/products/*
+backend/uploads/payment-proofs/*
+!backend/uploads/products/.gitkeep
+!backend/uploads/payment-proofs/.gitkeep
