@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Plus, Trash2, Pencil, X, ImagePlus, Save, PackageX } from "lucide-react";
 import { productApi } from "../../api/products";
+import { assetUrl } from "../../config";
 
 const emptyForm = { name: "", description: "", price: "", category: "" };
 
@@ -151,7 +152,7 @@ export default function AdminProducts() {
           products.map((p) => (
             <div key={p._id} className="group flex flex-col overflow-hidden rounded-card border border-line bg-cream shadow-soft transition-shadow hover:shadow-lift">
               <div className="relative h-40 overflow-hidden bg-paper">
-                <img src={p.imageUrl} alt={p.name} className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
+                <img src={assetUrl(p.imageUrl)} alt={p.name} className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
                 {!p.isAvailable && (
                   <span className="absolute left-3 top-3 rounded-full bg-pine-deep/90 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-cream">
                     Hidden

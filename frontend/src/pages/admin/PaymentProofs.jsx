@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { CheckCircle2, XCircle, Receipt, ArrowUpRight } from "lucide-react";
 import { orderApi } from "../../api/orders";
+import { assetUrl } from "../../config";
 
 const FILTERS = [
   { value: "pending", label: "Pending review" },
@@ -75,8 +76,8 @@ export default function AdminPaymentProofs() {
               key={p._id}
               className="flex flex-col gap-4 rounded-card border border-line bg-cream p-5 shadow-soft sm:flex-row sm:items-center"
             >
-              <a href={p.fileUrl} target="_blank" rel="noreferrer" className="shrink-0">
-                <img src={p.fileUrl} alt="Payment proof" className="h-16 w-16 rounded-input border border-line object-cover" />
+              <a href={assetUrl(p.fileUrl)} target="_blank" rel="noreferrer" className="shrink-0">
+                <img src={assetUrl(p.fileUrl)} alt="Payment proof" className="h-16 w-16 rounded-input border border-line object-cover" />
               </a>
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2.5">

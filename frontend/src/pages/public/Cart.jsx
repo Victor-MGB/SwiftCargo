@@ -2,6 +2,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { Trash2, Minus, Plus, ShoppingBag, ArrowRight, ShieldCheck } from "lucide-react";
 import { useCart } from "../../context/CartContext";
 import { useAuth } from "../../context/AuthContext";
+import { assetUrl } from "../../config";
 
 export default function Cart() {
   const { items, updateQuantity, removeItem, totalAmount } = useCart();
@@ -47,7 +48,7 @@ export default function Cart() {
               className="flex items-center gap-4 rounded-card border border-line bg-cream p-4 shadow-soft sm:gap-5"
             >
               <div className="h-20 w-20 shrink-0 overflow-hidden rounded-input border border-line bg-paper">
-                <img src={item.imageUrl} alt={item.name} className="h-full w-full object-cover" />
+                <img src={assetUrl(item.imageUrl)} alt={item.name} className="h-full w-full object-cover" />
               </div>
               <div className="min-w-0 flex-1">
                 <h3 className="truncate font-bold tracking-tight text-ink">{item.name}</h3>

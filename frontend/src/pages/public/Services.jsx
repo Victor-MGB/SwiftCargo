@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { ShoppingCart, PackageSearch, ArrowUpRight, ShieldCheck } from "lucide-react";
 import { productApi } from "../../api/products";
 import { useCart } from "../../context/CartContext";
+import { assetUrl } from "../../config";
 import PageHero from "../../components/ui/PageHero";
 
 export default function Services() {
@@ -59,7 +60,7 @@ export default function Services() {
               >
                 <div className="relative h-52 overflow-hidden bg-paper">
                   <img
-                    src={p.imageUrl}
+                    src={assetUrl(p.imageUrl)}
                     alt={p.name}
                     className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                   />

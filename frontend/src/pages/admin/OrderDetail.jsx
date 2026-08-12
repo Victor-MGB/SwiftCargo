@@ -17,6 +17,7 @@ import {
   ClipboardCheck,
 } from "lucide-react";
 import { orderApi } from "../../api/orders";
+import { assetUrl } from "../../config";
 import StatusBadge from "../../components/ui/StatusBadge";
 import AdminMapPicker from "../../components/map/AdminMapPicker";
 
@@ -200,9 +201,9 @@ export default function AdminOrderDetail() {
                 {paymentProofs.map((p) => (
                   <div key={p._id} className="rounded-input border border-line bg-paper p-4">
                     <div className="flex items-start gap-3">
-                      <a href={p.fileUrl} target="_blank" rel="noreferrer" className="shrink-0">
+                      <a href={assetUrl(p.fileUrl)} target="_blank" rel="noreferrer" className="shrink-0">
                         <img
-                          src={p.fileUrl}
+                          src={assetUrl(p.fileUrl)}
                           alt="Payment proof"
                           className="h-16 w-16 rounded-input border border-line object-cover"
                         />
